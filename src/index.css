@@ -1,0 +1,237 @@
+/* Skill-to-Startup Matcher Design System */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Lexend:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Trust-building Brand Colors */
+    --background: 0 0% 100%;
+    --foreground: 210 15% 20%;
+
+    /* Professional Trust Palette */
+    --primary: 213 88% 51%;        /* Trust blue */
+    --primary-glow: 213 88% 85%;   /* Light trust blue */
+    --primary-foreground: 0 0% 100%;
+
+    /* Enhanced secondary colors for credibility */
+    --secondary: 210 20% 96%;
+    --secondary-foreground: 210 15% 20%;
+
+    /* Professional accent colors */
+    --accent: 162 73% 46%;         /* Success green */
+    --accent-glow: 162 73% 85%;    /* Light success green */
+    --accent-foreground: 0 0% 100%;
+
+    /* UI surface colors */
+    --card: 0 0% 100%;
+    --card-foreground: 210 15% 20%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 210 15% 20%;
+
+    --muted: 210 20% 96%;
+    --muted-foreground: 210 10% 45%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 210 20% 91%;
+    --input: 210 20% 91%;
+    --ring: 213 88% 51%;
+
+    --radius: 0.75rem;
+
+    /* Trust-building Design Tokens */
+    --gradient-primary: linear-gradient(135deg, hsl(213 88% 51%), hsl(213 88% 65%));
+    --gradient-secondary: linear-gradient(135deg, hsl(210 20% 96%), hsl(210 20% 91%));
+    --gradient-hero: linear-gradient(135deg, hsl(213 88% 51% / 0.08), hsl(162 73% 46% / 0.08));
+    --gradient-trust: linear-gradient(135deg, hsl(213 88% 51%), hsl(162 73% 46%));
+    
+    /* Glass morphism with trust colors */
+    --glass-bg: hsla(0, 0%, 100%, 0.85);
+    --glass-border: hsla(210, 20%, 91%, 0.4);
+    
+    /* Professional shadows */
+    --shadow-primary: 0 10px 40px hsl(213 88% 51% / 0.12);
+    --shadow-accent: 0 10px 40px hsl(162 73% 46% / 0.12);
+    --shadow-soft: 0 4px 20px hsl(210 15% 20% / 0.06);
+    --shadow-glow: 0 0 60px hsl(213 88% 51% / 0.25);
+    --shadow-trust: 0 8px 32px hsl(213 88% 51% / 0.15);
+    
+    /* Smooth professional animations */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-spring: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    /* Trust-focused dark mode */
+    --background: 210 15% 6%;
+    --foreground: 0 0% 95%;
+
+    /* Dark surfaces with trust undertones */
+    --card: 210 15% 8%;
+    --card-foreground: 0 0% 95%;
+
+    --popover: 210 15% 8%;
+    --popover-foreground: 0 0% 95%;
+
+    /* Dark primary colors - maintaining trust */
+    --primary: 213 88% 65%;
+    --primary-glow: 213 88% 85%;
+    --primary-foreground: 210 15% 6%;
+
+    /* Dark secondary colors */
+    --secondary: 210 15% 12%;
+    --secondary-foreground: 0 0% 95%;
+
+    --muted: 210 15% 12%;
+    --muted-foreground: 210 10% 65%;
+
+    /* Dark accent colors - professional green */
+    --accent: 162 73% 56%;
+    --accent-glow: 162 73% 85%;
+    --accent-foreground: 210 15% 6%;
+
+    --destructive: 0 84% 65%;
+    --destructive-foreground: 0 0% 95%;
+
+    --border: 210 15% 15%;
+    --input: 210 15% 15%;
+    --ring: 213 88% 65%;
+
+    /* Dark mode design tokens */
+    --gradient-primary: linear-gradient(135deg, hsl(213 88% 65%), hsl(213 88% 75%));
+    --gradient-secondary: linear-gradient(135deg, hsl(210 15% 12%), hsl(210 15% 15%));
+    --gradient-hero: linear-gradient(135deg, hsl(213 88% 65% / 0.1), hsl(162 73% 56% / 0.1));
+    --gradient-trust: linear-gradient(135deg, hsl(213 88% 65%), hsl(162 73% 56%));
+    
+    --glass-bg: hsla(210, 15%, 8%, 0.8);
+    --glass-border: hsla(210, 15%, 15%, 0.3);
+    
+    --shadow-primary: 0 10px 40px hsl(213 88% 65% / 0.2);
+    --shadow-accent: 0 10px 40px hsl(162 73% 56% / 0.2);
+    --shadow-soft: 0 4px 20px hsl(210 15% 8% / 0.5);
+    --shadow-glow: 0 0 60px hsl(213 88% 65% / 0.3);
+    --shadow-trust: 0 8px 32px hsl(213 88% 65% / 0.2);
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Lexend', 'Inter', system-ui, -apple-system, sans-serif;
+    font-weight: 400;
+    line-height: 1.6;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Lexend', system-ui, -apple-system, sans-serif;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.025em;
+  }
+
+  .font-display {
+    font-family: 'Lexend', system-ui, -apple-system, sans-serif;
+  }
+}
+
+@layer components {
+  /* Glass morphism utility */
+  .glass {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+  
+  /* Gradient utilities */
+  .gradient-primary {
+    background: var(--gradient-primary);
+  }
+  
+  .gradient-secondary {
+    background: var(--gradient-secondary);
+  }
+  
+  .gradient-hero {
+    background: var(--gradient-hero);
+  }
+  
+  .gradient-trust {
+    background: var(--gradient-trust);
+  }
+  
+  /* Shadow utilities */
+  .shadow-primary {
+    box-shadow: var(--shadow-primary);
+  }
+  
+  .shadow-accent {
+    box-shadow: var(--shadow-accent);
+  }
+  
+  .shadow-soft {
+    box-shadow: var(--shadow-soft);
+  }
+  
+  .shadow-glow {
+    box-shadow: var(--shadow-glow);
+  }
+  
+  .shadow-trust {
+    box-shadow: var(--shadow-trust);
+  }
+  /* Animation utilities */
+  .transition-smooth {
+    transition: var(--transition-smooth);
+  }
+  
+  .transition-spring {
+    transition: var(--transition-spring);
+  }
+  
+  /* Interactive elements */
+  .hover-lift {
+    @apply transition-spring;
+  }
+  
+  .hover-lift:hover {
+    @apply transform -translate-y-1 shadow-primary;
+  }
+  
+  .hover-glow:hover {
+    @apply shadow-glow;
+  }
+}
